@@ -401,7 +401,7 @@
   },
   "devDependencies": {
     "@electron/rebuild": "^3.7.2",
-    "electron": "22.3.27",
+    "electron": "^22.3.27",
     "electron-builder": "^25.1.8",
     "mocha": "^11.8.0",
     "nodemon": "^3.0.1",
@@ -498,5 +498,8 @@
       "artifactName": "CDS-ERP-Setup-${version}.${ext}",
       "uninstallDisplayName": "CDS ERP"
     }
+  },
+  "allowScripts": {
+    "electron@22.3.27": true
   }
 }

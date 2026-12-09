@@ -92,6 +92,91 @@ process.env.DB_DIR = process.env.DB_DIR || path.join(
   'dados'
 );
 
+const CDS_BOOT_DIAG = '[CDS-ELECTRON-DIAG]';
+const bootMarcas = new Map();
+const bootTimeline = [];
+
+function descreverErroBoot(erro) {
+  if (!erro) return null;
+  if (erro instanceof Error) {
+    return { mensagem: erro.message, codigo: erro.code || null };
+  }
+  return { mensagem: String(erro), codigo: null };
+}
+
+function registrarEtapaBoot(evento, dados = {}) {
+  const payload = {
+    evento,
+    timestamp: new Date().toISOString(),
+    pid: process.pid,
+    modulo: process.env.CDS_APP_MODULO || null,
+    ...dados
+  };
+  console.error(`${CDS_BOOT_DIAG} ${evento}`);
+  console.error(`${CDS_BOOT_DIAG} ${JSON.stringify(payload)}`);
+  return payload;
+}
+
+function iniciarEtapaBoot(etapa, extra = {}) {
+  bootMarcas.set(etapa, Date.now());
+  return registrarEtapaBoot(`etapa-inicio:${etapa}`, { etapa, ...extra });
+}
+
+function concluirEtapaBoot(etapa, { erro = null, ...extra } = {}) {
+  const inicio = bootMarcas.has(etapa) ? bootMarcas.get(etapa) : Date.now();
+  const duracaoMs = Date.now() - inicio;
+  const registro = {
+    etapa,
+    duracaoMs,
+    ok: !erro,
+    erro: descreverErroBoot(erro),
+    ...extra
+  };
+  bootTimeline.push(registro);
+  registrarEtapaBoot(`etapa-fim:${etapa}`, registro);
+  return registro;
+}
+
+function probeHttpLocal(pathname, porta, timeoutMs = 5000) {
+  return new Promise((resolve) => {
+    const url = `http://127.0.0.1:${porta}${pathname}`;
+    const req = http.get(url, { timeout: timeoutMs }, (res) => {
+      res.resume();
+      resolve({
+        ok: res.statusCode >= 200 && res.statusCode < 500,
+        url,
+        statusCode: res.statusCode,
+        erro: null
+      });
+    });
+    req.on('error', (error) => {
+      resolve({
+        ok: false,
+        url,
+        statusCode: null,
+        erro: error && error.message ? error.message : String(error)
+      });
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      resolve({ ok: false, url, statusCode: null, erro: 'timeout' });
+    });
+  });
+}
+
+function talvezEncerrarSmokeComum(resultado) {
+  if (String(process.env.CDS_ELECTRON_SMOKE_AUTOQUIT || '').trim() !== '1') return;
+  registrarEtapaBoot('smoke-autoquit', resultado || {});
+  setTimeout(() => {
+    const codigo = resultado && resultado.ok ? 0 : 1;
+    try {
+      app.exit(codigo);
+    } catch (_) {
+      process.exit(codigo);
+    }
+  }, 750);
+}
+
 let mainWindow;
 let appModuloAtual = 'erp';
 
@@ -254,21 +339,113 @@ async function encontrarPortaDisponivel(portaInicial, tentativas = 20) {
   throw new Error(`Nenhuma porta disponível encontrada a partir de ${portaInicial}.`);
 }
 
-function carregarJanelaComRobustez(window, url, timeout = 20000) {
+function obterTimeoutLoadJanela(timeoutPadrao = 20000) {
+  const viaEnv = Number.parseInt(process.env.CDS_LOAD_TIMEOUT_MS || '', 10);
+  if (Number.isFinite(viaEnv) && viaEnv > 0) return viaEnv;
+  return timeoutPadrao;
+}
+
+function anexarDiagnosticoWebRequest(window, urlAlvo) {
+  try {
+    const sess = window.webContents.session;
+    if (!sess || !sess.webRequest) return () => {};
+    const filtro = { urls: ['http://127.0.0.1:*/*', 'http://localhost:*/*'] };
+    const onCompleted = (details) => {
+      if (!details || details.fromCache) return;
+      if (details.statusCode >= 400 || details.url === urlAlvo || /\.(js|css|png|woff2?)(\?|$)/i.test(details.url)) {
+        registrarEtapaBoot('webRequest-completed', {
+          url: details.url,
+          statusCode: details.statusCode,
+          method: details.method,
+          type: details.resourceType
+        });
+      }
+    };
+    const onErrorOccurred = (details) => {
+      registrarEtapaBoot('webRequest-error', {
+        url: details && details.url ? details.url : null,
+        error: details && details.error ? details.error : null,
+        type: details && details.resourceType ? details.resourceType : null
+      });
+    };
+    sess.webRequest.onCompleted(filtro, onCompleted);
+    sess.webRequest.onErrorOccurred(filtro, onErrorOccurred);
+    return () => {
+      try {
+        sess.webRequest.onCompleted(null);
+        sess.webRequest.onErrorOccurred(null);
+      } catch (_) { /* ignore */ }
+    };
+  } catch (error) {
+    registrarEtapaBoot('webRequest-anexar-falhou', {
+      erro: error && error.message ? error.message : String(error)
+    });
+    return () => {};
+  }
+}
+
+function carregarJanelaComRobustez(window, url, timeout = obterTimeoutLoadJanela()) {
   return new Promise((resolve, reject) => {
     let finalizado = false;
-    const timer = setTimeout(() => finalizarComErro(new Error(`Timeout ao carregar ${url}`)), timeout);
+    const navegacoes = [];
+    let timer = null;
+    const removerWebRequest = anexarDiagnosticoWebRequest(window, url);
+    iniciarEtapaBoot('loadURL', { url, timeoutMs: timeout });
+
+    function dispararTimeoutLoad(motivo) {
+      const urlsNav = navegacoes.map((n) => n.url);
+      const loopSuspeito = navegacoes.length >= 6
+        && urlsNav.some((u) => /\/login/i.test(u))
+        && urlsNav.some((u) => /\/(erp|pdv)/i.test(u));
+      const erro = new Error(
+        loopSuspeito
+          ? `Loop de navegação detectado ao carregar ${url} (possível token inválido em storage preservado). Navegações=${navegacoes.length}`
+          : `Timeout ao carregar ${url} (${motivo}; navegações=${navegacoes.length}; última=${urlsNav[urlsNav.length - 1] || null})`
+      );
+      erro.code = loopSuspeito ? 'CDS_NAV_REDIRECT_LOOP' : 'CDS_LOAD_TIMEOUT';
+      erro.navegacoes = navegacoes.slice(-12);
+      finalizarComErro(erro);
+    }
+
+    function reiniciarWatchdog(motivo) {
+      if (finalizado) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => dispararTimeoutLoad(motivo), timeout);
+    }
+
+    // Watchdog inicial cobre TTFB; após did-navigate o prazo reinicia para medir
+    // conclusão do documento/recursos — sem inflar o timeout nominal.
+    reiniciarWatchdog('aguardando-did-navigate');
 
     function cleanup() {
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
+      try { removerWebRequest(); } catch (_) { /* ignore */ }
       window.webContents.off('did-finish-load', onFinish);
       window.webContents.off('did-fail-load', onFail);
+      window.webContents.off('did-start-loading', onStartLoading);
+      window.webContents.off('dom-ready', onDomReady);
+      window.webContents.off('did-navigate', onNavigate);
+      window.webContents.off('will-redirect', onWillRedirect);
+    }
+
+    function registrarNavegacao(tipo, alvo) {
+      const item = {
+        tipo,
+        url: alvo || null,
+        em: Date.now()
+      };
+      navegacoes.push(item);
+      registrarEtapaBoot('nav-evento', item);
     }
 
     function finalizarComSucesso() {
       if (finalizado) return;
       finalizado = true;
       cleanup();
+      const urlFinal = window.webContents.getURL() || url;
+      concluirEtapaBoot('loadURL', { url: urlFinal, navegacoes: navegacoes.length });
+      concluirEtapaBoot('did-finish-load', { url: urlFinal, navegacoes: navegacoes.length });
+      talvezEncerrarSmokeComum({ ok: true, evento: 'did-finish-load', url: urlFinal });
       resolve();
     }
 
@@ -276,16 +453,107 @@ function carregarJanelaComRobustez(window, url, timeout = 20000) {
       if (finalizado) return;
       finalizado = true;
       cleanup();
+      concluirEtapaBoot('loadURL', {
+        erro: error,
+        url,
+        codigo: error && error.code ? error.code : null,
+        navegacoes: (error && error.navegacoes) || navegacoes.slice(-12)
+      });
+      concluirEtapaBoot('did-fail-load', {
+        erro: error,
+        url,
+        mensagem: error && error.message ? error.message : String(error),
+        codigo: error && error.code ? error.code : null
+      });
+      talvezEncerrarSmokeComum({
+        ok: false,
+        evento: 'did-fail-load',
+        url,
+        codigo: error && error.code ? error.code : null,
+        mensagem: error && error.message ? error.message : String(error)
+      });
       reject(error);
     }
 
-    function onFinish() { finalizarComSucesso(); }
-
-    function onFail(event, errorCode, errorDescription, validatedURL, isMainFrame) {
-      if (!isMainFrame || errorCode === -3) return;
-      finalizarComErro(new Error(`${errorDescription || 'Falha ao carregar página'} (${errorCode}) em ${validatedURL || url}`));
+    function onStartLoading() {
+      registrarNavegacao('did-start-loading', window.webContents.getURL() || url);
     }
 
+    function onDomReady() {
+      const urlAtual = window.webContents.getURL() || url;
+      registrarNavegacao('dom-ready', urlAtual);
+      window.webContents
+        .executeJavaScript(
+          `(() => {
+            try {
+              return {
+                pathname: location.pathname,
+                temToken: !!localStorage.getItem('token'),
+                temUser: !!localStorage.getItem('user'),
+                localStorageKeys: Object.keys(localStorage || {})
+              };
+            } catch (e) {
+              return { erro: String(e && e.message ? e.message : e) };
+            }
+          })();`,
+          true
+        )
+        .then((snap) => {
+          registrarEtapaBoot('renderer-storage-snap', {
+            url: urlAtual,
+            temToken: !!(snap && snap.temToken),
+            temUser: !!(snap && snap.temUser),
+            localStorageKeys: snap && snap.localStorageKeys ? snap.localStorageKeys : [],
+            pathname: snap && snap.pathname ? snap.pathname : null
+          });
+        })
+        .catch((error) => {
+          registrarEtapaBoot('renderer-storage-snap', {
+            url: urlAtual,
+            erro: error && error.message ? error.message : String(error)
+          });
+        });
+    }
+
+    function onNavigate(_event, navigatedUrl) {
+      registrarNavegacao('did-navigate', navigatedUrl);
+      reiniciarWatchdog('pos-did-navigate');
+    }
+
+    function onWillRedirect(_event, redirectUrl) {
+      registrarNavegacao('will-redirect', redirectUrl);
+    }
+
+    function onFinish() {
+      iniciarEtapaBoot('did-finish-load', { url: window.webContents.getURL() || url });
+      finalizarComSucesso();
+    }
+
+    function onFail(event, errorCode, errorDescription, validatedURL, isMainFrame) {
+      registrarNavegacao('did-fail-load', validatedURL || url);
+      registrarEtapaBoot('chromium-did-fail-load', {
+        errorCode,
+        errorDescription,
+        url: validatedURL || url,
+        isMainFrame
+      });
+      if (!isMainFrame || errorCode === -3) return;
+      iniciarEtapaBoot('did-fail-load', {
+        errorCode,
+        errorDescription,
+        url: validatedURL || url,
+        isMainFrame
+      });
+      const erro = new Error(`${errorDescription || 'Falha ao carregar página'} (${errorCode}) em ${validatedURL || url}`);
+      erro.code = errorDescription || `ERR_${errorCode}`;
+      erro.errorCode = errorCode;
+      finalizarComErro(erro);
+    }
+
+    window.webContents.on('did-start-loading', onStartLoading);
+    window.webContents.on('dom-ready', onDomReady);
+    window.webContents.on('did-navigate', onNavigate);
+    window.webContents.on('will-redirect', onWillRedirect);
     window.webContents.on('did-finish-load', onFinish);
     window.webContents.on('did-fail-load', onFail);
     window.loadURL(url).catch((error) => {
@@ -502,13 +770,18 @@ function iniciarBackendLocal(tituloJanela) {
   return encontrarPortaDisponivel(portaPreferida)
     .then(async (portaLivre) => {
       process.env.PORT = String(portaLivre);
+      iniciarEtapaBoot('backend-iniciar', { porta: portaLivre, origem: 'local-emergencia' });
       await exigirChaveCriptograficaTef();
       const server = require('./backend/server');
-      return aguardarListening(server).then(() => server);
+      concluirEtapaBoot('backend-iniciar', { porta: portaLivre, origem: 'local-emergencia' });
+      iniciarEtapaBoot('backend-listening', { porta: portaLivre, origem: 'local-emergencia' });
+      await aguardarListening(server);
+      return server;
     })
     .then((server) => {
       const address = server.address();
       const portaReal = address && typeof address === 'object' ? address.port : obterPortaServidor();
+      concluirEtapaBoot('backend-listening', { porta: portaReal, origem: 'local-emergencia' });
       const janela = createWindow(portaReal, tituloJanela);
       agendarInitClientErpOficialSeAutorizado();
       return janela;
@@ -600,6 +873,7 @@ function criarMainWindow(tituloJanela, opcoes = {}) {
     argumentosExtras.push(`--cds-modo-cliente=${ipServidor}:${porta}`);
   }
 
+  iniciarEtapaBoot('BrowserWindow');
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
@@ -617,6 +891,7 @@ function criarMainWindow(tituloJanela, opcoes = {}) {
       additionalArguments: argumentosExtras
     }
   });
+  concluirEtapaBoot('BrowserWindow', { id: mainWindow.id });
 
   global.mainWindow = mainWindow;
   registrarJanelaPrincipalComoModulo(appModuloAtual === 'pdv' ? 'pdv' : 'erp', mainWindow);
@@ -697,17 +972,83 @@ function abrirJanelaApp(url, tituloErro, mensagemErro, tituloJanela, opcoes = {}
         return;
       }
 
+      if (String(process.env.CDS_ELECTRON_SMOKE_AUTOQUIT || '').trim() === '1') {
+        registrarEtapaBoot('smoke-load-falhou', {
+          tituloErro,
+          mensagem: error && error.message ? error.message : String(error)
+        });
+        return;
+      }
       dialog.showErrorBox(tituloErro, mensagemErro(error));
       app.quit();
     });
 }
 
-function createWindow(serverPort, tituloJanela) {
+async function createWindow(serverPort, tituloJanela) {
   definirSessaoClienteRemoto(null);
+  const urlLogin = montarUrlLogin(`http://127.0.0.1:${serverPort}`);
+
+  iniciarEtapaBoot('probe-http-login', { porta: serverPort, url: urlLogin });
+  const [probePing, probeLogin] = await Promise.all([
+    probeHttpLocal('/ping', serverPort),
+    probeHttpLocal('/login', serverPort)
+  ]);
+  concluirEtapaBoot('probe-http-login', {
+    porta: serverPort,
+    url: urlLogin,
+    ping: probePing,
+    login: probeLogin,
+    backendRespondeAntesDoLoadURL: !!(probePing.ok && probeLogin.ok),
+    erro: (probePing.ok && probeLogin.ok)
+      ? null
+      : new Error(`HTTP indisponível antes do loadURL (ping=${probePing.ok}, login=${probeLogin.ok})`)
+  });
+
+  if (!probePing.ok || !probeLogin.ok) {
+    const detalhe = [
+      `Porta efetiva: ${serverPort}`,
+      `URL alvo: ${urlLogin}`,
+      `GET /ping: ${probePing.ok ? probePing.statusCode : probePing.erro}`,
+      `GET /login: ${probeLogin.ok ? probeLogin.statusCode : probeLogin.erro}`
+    ].join('\n');
+    registrarEtapaBoot('err-failed-diagnostico', {
+      classificacao: 'backend-http-indisponivel-antes-loadURL',
+      porta: serverPort,
+      url: urlLogin,
+      ping: probePing,
+      login: probeLogin
+    });
+    talvezEncerrarSmokeComum({
+      ok: false,
+      evento: 'probe-http-login',
+      classificacao: 'backend-http-indisponivel-antes-loadURL',
+      url: urlLogin
+    });
+    if (String(process.env.CDS_ELECTRON_SMOKE_AUTOQUIT || '').trim() !== '1') {
+      dialog.showErrorBox(
+        'Erro ao iniciar servidor',
+        `O backend não respondeu em HTTP antes do loadURL.\n\n${detalhe}\n\nDB_DIR: ${process.env.DB_DIR}`
+      );
+      app.quit();
+    }
+    return null;
+  }
+
   return abrirJanelaApp(
-    montarUrlLogin(`http://127.0.0.1:${serverPort}`),
+    urlLogin,
     'Erro ao iniciar servidor',
-    (error) => `O backend do sistema não respondeu.\n\n${error.message}\n\nDB_DIR: ${process.env.DB_DIR}`,
+    (error) => [
+      'Falha ao carregar a UI no renderer após o backend responder em HTTP.',
+      '',
+      `URL: ${urlLogin}`,
+      `Porta: ${serverPort}`,
+      `GET /ping: ${probePing.statusCode}`,
+      `GET /login: ${probeLogin.statusCode}`,
+      '',
+      error.message,
+      '',
+      `DB_DIR: ${process.env.DB_DIR}`
+    ].join('\n'),
     tituloJanela
   );
 }
@@ -750,11 +1091,19 @@ function iniciarAplicacaoElectron(options = {}) {
 
   app.whenReady().then(async () => {
     try {
-      if (!(await prepararChaveCriptograficaTef())) {
+      iniciarEtapaBoot('preparar-chave-tef');
+      const chaveTefOk = await prepararChaveCriptograficaTef();
+      concluirEtapaBoot('preparar-chave-tef', {
+        resultado: chaveTefOk === true
+          ? 'ok'
+          : (chaveTefOk === 'tef-indisponivel-first-install' ? 'tef-indisponivel-first-install' : 'bloqueado')
+      });
+      if (!chaveTefOk) {
         app.quit();
         return;
       }
 
+      iniciarEtapaBoot('preparar-diretorios');
       if (!fs.existsSync(process.env.DB_DIR)) {
         fs.mkdirSync(process.env.DB_DIR, { recursive: true });
       }
@@ -767,9 +1116,55 @@ function iniciarAplicacaoElectron(options = {}) {
       });
 
       process.env.FISCAL_DIR = fiscalDir;
+      concluirEtapaBoot('preparar-diretorios', {
+        dbDir: process.env.DB_DIR,
+        fiscalDir
+      });
 
+      iniciarEtapaBoot('auditoria-pacote');
       const auditoria = registrarAuditoriaStartup({ modulo: appModuloAtual });
-      await invalidarCachesSessao();
+      concluirEtapaBoot('auditoria-pacote', {
+        ausentes: auditoria.ausentes.length,
+        rodandoDeAsar: !!(auditoria.meta && auditoria.meta.rodandoDeAsar)
+      });
+
+      iniciarEtapaBoot('limpeza-cache-http');
+      iniciarEtapaBoot('limpeza-cache-codigo');
+      const caches = await invalidarCachesSessao();
+      concluirEtapaBoot('limpeza-cache-http', {
+        status: caches.operacoes.cacheHttp.status,
+        erro: caches.operacoes.cacheHttp.status === 'falhou'
+          ? new Error(caches.operacoes.cacheHttp.erro || 'clearCache falhou')
+          : null
+      });
+      concluirEtapaBoot('limpeza-cache-codigo', {
+        status: caches.operacoes.cacheCodigo.status,
+        urls: caches.operacoes.cacheCodigo.urls,
+        erro: caches.operacoes.cacheCodigo.status === 'falhou'
+          ? new Error(caches.operacoes.cacheCodigo.erro || 'clearCodeCaches falhou')
+          : null
+      });
+
+      // Chamador examina sucesso: falha => modo degradado explícito (não bloqueia boot).
+      if (!caches.sucesso || caches.modo !== 'ok') {
+        registrarEtapaBoot('cache-modo-degradado', {
+          sucesso: false,
+          modo: caches.modo || 'degradado',
+          clearCache: caches.clearCache === true,
+          clearCodeCaches: caches.clearCodeCaches === true,
+          clearStorageData: caches.clearStorageData === true,
+          politicaFalha: caches.politicaFalha || 'degradado',
+          mensagem: 'Limpeza de cache incompleta; storage preservado; boot continua em modo degradado.'
+        });
+      } else {
+        registrarEtapaBoot('cache-ok', {
+          sucesso: true,
+          modo: 'ok',
+          clearCache: true,
+          clearCodeCaches: true,
+          clearStorageData: false
+        });
+      }
 
       // RC3.16.5 — manifesto/hashes: pacote inconsistente não inicia o ERP (asar)
       const integridade = garantirIntegridadeOuAbortar({ modulo: appModuloAtual });
@@ -814,23 +1209,45 @@ function iniciarAplicacaoElectron(options = {}) {
       encontrarPortaDisponivel(portaPreferida)
         .then(async (portaLivre) => {
           process.env.PORT = String(portaLivre);
+          iniciarEtapaBoot('backend-iniciar', { porta: portaLivre });
           await exigirChaveCriptograficaTef();
           const server = require('./backend/server');
-          return aguardarListening(server).then(() => server);
-        })
-        .then((server) => {
+          concluirEtapaBoot('backend-iniciar', { porta: portaLivre });
+          iniciarEtapaBoot('backend-listening', { porta: portaLivre });
+          await aguardarListening(server);
           const address = server.address();
-          const portaReal = address && typeof address === 'object' ? address.port : obterPortaServidor();
+          const portaReal = address && typeof address === 'object' ? address.port : portaLivre;
+          concluirEtapaBoot('backend-listening', { porta: portaReal });
+          return { server, portaReal };
+        })
+        .then(({ portaReal }) => {
           createWindow(portaReal, tituloJanela);
           agendarInitClientErpOficialSeAutorizado();
         })
         .catch((error) => {
-          dialog.showErrorBox('Erro ao iniciar servidor', `${error.message}\n\nDB_DIR: ${process.env.DB_DIR}`);
-          app.quit();
+          concluirEtapaBoot('backend-iniciar', { erro: error });
+          concluirEtapaBoot('backend-listening', { erro: error });
+          talvezEncerrarSmokeComum({
+            ok: false,
+            evento: 'backend-falhou',
+            mensagem: error && error.message ? error.message : String(error)
+          });
+          if (String(process.env.CDS_ELECTRON_SMOKE_AUTOQUIT || '').trim() !== '1') {
+            dialog.showErrorBox('Erro ao iniciar servidor', `${error.message}\n\nDB_DIR: ${process.env.DB_DIR}`);
+            app.quit();
+          }
         });
     } catch (error) {
-      dialog.showErrorBox('Erro ao iniciar o sistema', error.stack || String(error));
-      app.quit();
+      registrarEtapaBoot('boot-fatal', { erro: descreverErroBoot(error) });
+      talvezEncerrarSmokeComum({
+        ok: false,
+        evento: 'boot-fatal',
+        mensagem: error && error.message ? error.message : String(error)
+      });
+      if (String(process.env.CDS_ELECTRON_SMOKE_AUTOQUIT || '').trim() !== '1') {
+        dialog.showErrorBox('Erro ao iniciar o sistema', error.stack || String(error));
+        app.quit();
+      }
     }
   });
 

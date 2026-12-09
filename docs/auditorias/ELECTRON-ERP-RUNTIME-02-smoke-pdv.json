@@ -1,0 +1,460 @@
+{
+  "sprint": "ELECTRON-ERP-RUNTIME-02",
+  "modulo": "pdv",
+  "electron": "22.3.27",
+  "repeticoesPedidas": 1,
+  "repeticoesExecutadas": 1,
+  "aprovado": true,
+  "resultados": [
+    {
+      "indice": 1,
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "electron": "22.3.27",
+      "classificacao": {
+        "didFinishLoad": true,
+        "didFailLoad": false,
+        "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+        "probe": {
+          "evento": "etapa-inicio:probe-http-login",
+          "timestamp": "2026-12-09T02:23:42.497Z",
+          "pid": 85012,
+          "modulo": "pdv",
+          "etapa": "probe-http-login",
+          "porta": 3001,
+          "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75"
+        },
+        "cache": {
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "storagePreservado": true,
+          "modo": "ok",
+          "sucesso": true
+        },
+        "eventos": [
+          {
+            "evento": "etapa-inicio:limpeza-cache-codigo",
+            "timestamp": "2026-12-09T02:23:33.723Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "limpeza-cache-codigo"
+          },
+          {
+            "evento": "etapa-fim:limpeza-cache-http",
+            "timestamp": "2026-12-09T02:23:33.761Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "limpeza-cache-http",
+            "duracaoMs": 37,
+            "ok": true,
+            "erro": null,
+            "status": "concluido"
+          },
+          {
+            "evento": "etapa-fim:limpeza-cache-codigo",
+            "timestamp": "2026-12-09T02:23:33.761Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "limpeza-cache-codigo",
+            "duracaoMs": 38,
+            "ok": true,
+            "erro": null,
+            "status": "concluido",
+            "urls": []
+          },
+          {
+            "evento": "cache-ok",
+            "timestamp": "2026-12-09T02:23:33.761Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "sucesso": true,
+            "modo": "ok",
+            "clearCache": true,
+            "clearCodeCaches": true,
+            "clearStorageData": false
+          },
+          {
+            "evento": "etapa-inicio:backend-iniciar",
+            "timestamp": "2026-12-09T02:23:35.658Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "backend-iniciar",
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-fim:backend-iniciar",
+            "timestamp": "2026-12-09T02:23:40.935Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "backend-iniciar",
+            "duracaoMs": 5277,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:backend-listening",
+            "timestamp": "2026-12-09T02:23:40.938Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "backend-listening",
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-fim:backend-listening",
+            "timestamp": "2026-12-09T02:23:42.496Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "backend-listening",
+            "duracaoMs": 1558,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:probe-http-login",
+            "timestamp": "2026-12-09T02:23:42.497Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "probe-http-login",
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:probe-http-login",
+            "timestamp": "2026-12-09T02:23:42.640Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "probe-http-login",
+            "duracaoMs": 143,
+            "ok": true,
+            "erro": null,
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "ping": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/ping",
+              "statusCode": 200,
+              "erro": null
+            },
+            "login": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/login",
+              "statusCode": 200,
+              "erro": null
+            },
+            "backendRespondeAntesDoLoadURL": true
+          },
+          {
+            "evento": "etapa-inicio:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:42.640Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "BrowserWindow"
+          },
+          {
+            "evento": "etapa-fim:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:42.688Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "BrowserWindow",
+            "duracaoMs": 48,
+            "ok": true,
+            "erro": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-inicio:loadURL",
+            "timestamp": "2026-12-09T02:23:42.692Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "loadURL",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "timeoutMs": 20000
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:42.707Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "tipo": "did-start-loading",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796783022707
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.051Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "mainFrame"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:43.058Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "tipo": "did-navigate",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796783023058
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.291Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.291Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.292Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/css/login-experience.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.295Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.321Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/jquery/jquery.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.327Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/brand-service.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.329Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.331Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/intro/intro-animator.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.333Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.334Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/estacaoHostname.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.372Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/access-control.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.389Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/login-experience.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.391Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/licenca-aviso-login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.393Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/cds-obs-rum.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.395Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/shared/js/login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.403Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/branding/logo-oficial.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.410Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/branding/splash.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-error",
+            "timestamp": "2026-12-09T02:23:43.415Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "error": "net::ERR_CACHE_MISS",
+            "type": "font"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:43.528Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "font"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:43.950Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "tipo": "dom-ready",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796783023950
+          },
+          {
+            "evento": "etapa-inicio:did-finish-load",
+            "timestamp": "2026-12-09T02:23:43.962Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "did-finish-load",
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:loadURL",
+            "timestamp": "2026-12-09T02:23:43.963Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "loadURL",
+            "duracaoMs": 1271,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "etapa-fim:did-finish-load",
+            "timestamp": "2026-12-09T02:23:43.963Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "etapa": "did-finish-load",
+            "duracaoMs": 1,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:43.964Z",
+            "pid": 85012,
+            "modulo": "pdv",
+            "ok": true,
+            "url": "http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75"
+          }
+        ],
+        "cacheEvento": {
+          "evento": "cache-ok",
+          "timestamp": "2026-12-09T02:23:33.761Z",
+          "pid": 85012,
+          "modulo": "pdv",
+          "sucesso": true,
+          "modo": "ok",
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "clearStorageData": false
+        }
+      },
+      "stdoutTail": "ntral Entradas][MIRX] 2026-12-09T02:23:43.062Z | Chave: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | NSU: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Tentativa: 0\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Metodo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | cStat: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Tempo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Estado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Backoff: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Próxima tentativa: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | ProximaEm anterior: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | ProximaEm nova: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Motivo: scheduler_iniciado\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Resultado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:43.062Z | Origem: null\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:43.070Z | mensagem: Motor de recuperação XML iniciado\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:43.070Z | Evento: START\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:43.070Z | IntervaloMin: 60\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | Evento: BACKGROUND SLEEP\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | CorrelationId: 586511a1-02c6-497d-8d0e-71a9094aa68f\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | RequestId: bg-req-1a2589d2368-8aa7f5\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | Tempo: 118\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | Motivo: sync_automatica_desabilitada_xml_wait_ativo\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | ProximaExecucao: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | IntervaloMs: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | Resultado: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:43.070Z | NotasNovas: null\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":2139,\"step\":\"central-sync\",\"stepMs\":124}\n[Central Entradas][HEALTH] 2026-12-09T02:23:43.083Z | Evento: HEALTH_SCHEDULER_START\n[Central Entradas][HEALTH] 2026-12-09T02:23:43.083Z | IntervaloMs: 300000\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":2151,\"step\":\"central-health\",\"stepMs\":12}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:43.085Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":2139}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:43.085Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:43.085Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":2151}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:43.086Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n[NFe] Consultas automáticas pendentes retomadas.\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":2162,\"step\":\"nfe-retoma\",\"stepMs\":11}\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND READY\",\"ms\":2162,\"backgroundMs\":555}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:43.094Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":2162}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:43.094Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:43.095Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":2162}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:43.095Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n",
+      "stderrTail": " {\"evento\":\"etapa-inicio:BrowserWindow\",\"timestamp\":\"2026-12-09T02:23:42.640Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"BrowserWindow\"}\n[CDS-ELECTRON-DIAG] etapa-fim:BrowserWindow\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:BrowserWindow\",\"timestamp\":\"2026-12-09T02:23:42.688Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"BrowserWindow\",\"duracaoMs\":48,\"ok\":true,\"erro\":null,\"id\":1}\n[CDS-ELECTRON-DIAG] etapa-inicio:loadURL\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-inicio:loadURL\",\"timestamp\":\"2026-12-09T02:23:42.692Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"loadURL\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"timeoutMs\":20000}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:42.707Z\",\"pid\":85012,\"modulo\":\"pdv\",\"tipo\":\"did-start-loading\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796783022707}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.051Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"mainFrame\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:43.058Z\",\"pid\":85012,\"modulo\":\"pdv\",\"tipo\":\"did-navigate\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796783023058}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.291Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.291Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.292Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/css/login-experience.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.295Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.321Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/jquery/jquery.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.327Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/brand-service.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.329Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.331Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro-animator.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.333Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.334Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/estacaoHostname.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.372Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/access-control.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.389Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/login-experience.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.391Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/licenca-aviso-login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.393Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/cds-obs-rum.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.395Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/shared/js/login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.403Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/branding/logo-oficial.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.410Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/branding/splash.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-error\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-error\",\"timestamp\":\"2026-12-09T02:23:43.415Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"error\":\"net::ERR_CACHE_MISS\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:43.528Z\",\"pid\":85012,\"modulo\":\"pdv\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:43.950Z\",\"pid\":85012,\"modulo\":\"pdv\",\"tipo\":\"dom-ready\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796783023950}\n[CDS-ELECTRON-DIAG] etapa-inicio:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-inicio:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:43.962Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"did-finish-load\",\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] etapa-fim:loadURL\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:loadURL\",\"timestamp\":\"2026-12-09T02:23:43.963Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"loadURL\",\"duracaoMs\":1271,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] etapa-fim:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:43.963Z\",\"pid\":85012,\"modulo\":\"pdv\",\"etapa\":\"did-finish-load\",\"duracaoMs\":1,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] smoke-autoquit\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:43.964Z\",\"pid\":85012,\"modulo\":\"pdv\",\"ok\":true,\"url\":\"http://127.0.0.1:3001/login?modulo=pdv&estacao_hostname=DESKTOP-0S2VI75\"}\n"
+    }
+  ],
+  "geradoEm": "2026-12-09T02:23:44.948Z"
+}

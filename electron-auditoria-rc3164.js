@@ -10,6 +10,7 @@ const path = require('path');
 const { app, session } = require('electron');
 
 const TAG = '[RC3.16.4][ELECTRON-AUDIT]';
+const HOSTS_LOCAIS_ERP = Object.freeze(['127.0.0.1', 'localhost']);
 
 const ARQUIVOS_CRITICOS_FRONTEND = [
   'frontend/shared/js/core.js',
@@ -84,38 +85,91 @@ function registrarAuditoriaStartup(extra = {}) {
   return { meta, ausentes };
 }
 
-async function invalidarCachesSessao() {
-  const sess = session.defaultSession;
+/**
+ * Invalida apenas caches HTTP/código da sessão.
+ * Política quando falha: MODO DEGRADADO (boot continua), nunca sucesso geral parcial.
+ * Não chama clearStorageData — cookies/localStorage/sessionStorage permanecem.
+ */
+async function invalidarCachesSessao(sessaoInjetada = null, logger = console) {
+  let sess = sessaoInjetada;
+  let erroSessao = null;
+  if (!sess) {
+    try {
+      sess = session.defaultSession;
+    } catch (error) {
+      erroSessao = error;
+    }
+  }
+
   const resultado = {
+    sucesso: false,
+    modo: 'pendente',
     clearCache: false,
     clearStorageData: false,
-    clearCodeCaches: false
+    clearCodeCaches: false,
+    hostsPersistenciaPreservada: [...HOSTS_LOCAIS_ERP],
+    operacoes: {
+      cacheHttp: { status: 'pendente' },
+      cacheCodigo: { status: 'pendente', urls: [] },
+      armazenamentoPersistente: {
+        status: 'preservado',
+        motivo: 'clearStorageData não é chamado para preservar autenticação e dados por origem.'
+      }
+    },
+    politicaFalha: 'degradado',
+    notaPolitica:
+      'Falha em clearCache/clearCodeCaches não bloqueia o boot; o chamador deve tratar modo=degradado e não declarar limpeza OK.'
+  };
+  const registrarLog = (metodo, ...args) => {
+    try {
+      if (logger && typeof logger[metodo] === 'function') logger[metodo](...args);
+    } catch (_) {
+      // Falha de log não deve impedir a tentativa da outra operação de cache.
+    }
   };
 
   try {
+    if (erroSessao) throw erroSessao;
+    if (!sess || typeof sess.clearCache !== 'function') {
+      throw new Error('session.clearCache indisponível.');
+    }
     await sess.clearCache();
     resultado.clearCache = true;
+    resultado.operacoes.cacheHttp = { status: 'concluido' };
   } catch (err) {
-    console.warn(TAG, 'clearCache falhou:', err && err.message ? err.message : err);
+    resultado.operacoes.cacheHttp = {
+      status: 'falhou',
+      erro: err && err.message ? err.message : String(err)
+    };
+    registrarLog('warn', TAG, 'clearCache falhou:', resultado.operacoes.cacheHttp.erro);
   }
 
   try {
-    if (typeof sess.clearCodeCaches === 'function') {
-      await sess.clearCodeCaches();
-      resultado.clearCodeCaches = true;
+    if (erroSessao) throw erroSessao;
+    if (!sess || typeof sess.clearCodeCaches !== 'function') {
+      throw new Error('session.clearCodeCaches indisponível.');
     }
+    // No Electron 22, options é argumento obrigatório; urls vazio limpa os
+    // caches de código gerados da sessão, sem limpar storage persistente.
+    await sess.clearCodeCaches({ urls: [] });
+    resultado.clearCodeCaches = true;
+    resultado.operacoes.cacheCodigo.status = 'concluido';
   } catch (err) {
-    console.warn(TAG, 'clearCodeCaches falhou:', err && err.message ? err.message : err);
+    resultado.operacoes.cacheCodigo.status = 'falhou';
+    resultado.operacoes.cacheCodigo.erro = err && err.message ? err.message : String(err);
+    registrarLog('warn', TAG, 'clearCodeCaches falhou:', resultado.operacoes.cacheCodigo.erro);
   }
 
-  // Não limpa localStorage/token automaticamente (evita logout forçado).
-  // Apenas registra que o storage de autenticação permanece por origem.
-  console.log(TAG, 'cachesInvalidated', resultado);
-  console.log(
-    TAG,
-    'notaStorage',
-    'localStorage/sessionStorage/cookies permanecem por origin (127.0.0.1 !== localhost).'
-  );
+  resultado.sucesso = resultado.clearCache === true && resultado.clearCodeCaches === true;
+  resultado.modo = resultado.sucesso ? 'ok' : 'degradado';
+  registrarLog('log', TAG, 'cachesInvalidated', resultado);
+  if (!resultado.sucesso) {
+    registrarLog(
+      'warn',
+      TAG,
+      'MODO DEGRADADO: limpeza de cache incompleta; storage preservado; boot segue sem declarar sucesso de cache.'
+    );
+  }
 
   return resultado;
 }
@@ -202,6 +256,7 @@ function mensagemPacoteDesatualizado(ausentes) {
 
 module.exports = {
   TAG,
+  HOSTS_LOCAIS_ERP,
   ARQUIVOS_CRITICOS_FRONTEND,
   listarArquivosAusentes,
   metadadosPacote,

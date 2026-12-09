@@ -1,0 +1,1325 @@
+{
+  "sprint": "ELECTRON-ERP-RUNTIME-02",
+  "modulo": "erp",
+  "electron": "22.3.27",
+  "repeticoesPedidas": 3,
+  "repeticoesExecutadas": 3,
+  "aprovado": true,
+  "resultados": [
+    {
+      "indice": 1,
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "electron": "22.3.27",
+      "classificacao": {
+        "didFinishLoad": true,
+        "didFailLoad": false,
+        "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+        "probe": {
+          "evento": "etapa-inicio:probe-http-login",
+          "timestamp": "2026-12-09T02:23:01.467Z",
+          "pid": 2704,
+          "modulo": "erp",
+          "etapa": "probe-http-login",
+          "porta": 3001,
+          "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+        },
+        "cache": {
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "storagePreservado": true,
+          "modo": "ok",
+          "sucesso": true
+        },
+        "eventos": [
+          {
+            "evento": "etapa-fim:backend-iniciar",
+            "timestamp": "2026-12-09T02:23:00.580Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "backend-iniciar",
+            "duracaoMs": 3418,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:backend-listening",
+            "timestamp": "2026-12-09T02:23:00.581Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-fim:backend-listening",
+            "timestamp": "2026-12-09T02:23:01.466Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "duracaoMs": 885,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:probe-http-login",
+            "timestamp": "2026-12-09T02:23:01.467Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:probe-http-login",
+            "timestamp": "2026-12-09T02:23:01.607Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "duracaoMs": 140,
+            "ok": true,
+            "erro": null,
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ping": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/ping",
+              "statusCode": 200,
+              "erro": null
+            },
+            "login": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/login",
+              "statusCode": 200,
+              "erro": null
+            },
+            "backendRespondeAntesDoLoadURL": true
+          },
+          {
+            "evento": "etapa-inicio:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:01.609Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "BrowserWindow"
+          },
+          {
+            "evento": "BrowserWindow criado",
+            "timestamp": "2026-12-09T02:23:01.647Z",
+            "pid": 2704,
+            "desdeInicioMs": 7435,
+            "urlInicial": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-fim:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:01.654Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "BrowserWindow",
+            "duracaoMs": 45,
+            "ok": true,
+            "erro": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-inicio:loadURL",
+            "timestamp": "2026-12-09T02:23:01.658Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "timeoutMs": 20000
+          },
+          {
+            "evento": "loadURL utilizado",
+            "timestamp": "2026-12-09T02:23:01.658Z",
+            "pid": 2704,
+            "desdeInicioMs": 7446,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:01.671Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "tipo": "did-start-loading",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782981671
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:01.797Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "mainFrame"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:01.804Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "tipo": "did-navigate",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782981804
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.087Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.089Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.093Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/css/login-experience.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.106Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.115Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/jquery/jquery.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.117Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.117Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/brand-service.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.118Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro-animator.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.122Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.140Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/estacaoHostname.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.143Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/access-control.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.147Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login-experience.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.148Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/licenca-aviso-login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.149Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/cds-obs-rum.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.150Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.158Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/logo-oficial.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.159Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/splash.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-error",
+            "timestamp": "2026-12-09T02:23:02.177Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "error": "net::ERR_CACHE_MISS",
+            "type": "font"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:02.287Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "font"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:02.324Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "tipo": "will-redirect",
+            "url": "http://127.0.0.1:3001/erp/",
+            "em": 1796782982324
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:02.377Z",
+            "pid": 2704,
+            "desdeInicioMs": 8165,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ok": true
+          },
+          {
+            "evento": "etapa-inicio:did-finish-load",
+            "timestamp": "2026-12-09T02:23:02.378Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:loadURL",
+            "timestamp": "2026-12-09T02:23:02.378Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "duracaoMs": 720,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "etapa-fim:did-finish-load",
+            "timestamp": "2026-12-09T02:23:02.378Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "duracaoMs": 0,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:02.379Z",
+            "pid": 2704,
+            "modulo": "erp",
+            "ok": true,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "BrowserWindow closed",
+            "timestamp": "2026-12-09T02:23:03.140Z",
+            "pid": 2704,
+            "desdeInicioMs": 8928,
+            "mensagem": "janela fechada"
+          },
+          {
+            "evento": "exit",
+            "timestamp": "2026-12-09T02:23:03.141Z",
+            "pid": 2704,
+            "desdeInicioMs": 8929,
+            "exitCode": 0,
+            "mensagem": "processo encerrando"
+          }
+        ],
+        "cacheEvento": {
+          "evento": "cache-ok",
+          "timestamp": "2026-12-09T02:22:54.606Z",
+          "pid": 2704,
+          "modulo": "erp",
+          "sucesso": true,
+          "modo": "ok",
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "clearStorageData": false
+        }
+      },
+      "stdoutTail": "Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Chave: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | NSU: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Tentativa: 0\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Metodo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | cStat: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Tempo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Estado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Backoff: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Próxima tentativa: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | ProximaEm anterior: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | ProximaEm nova: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Motivo: scheduler_iniciado\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Resultado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:02.018Z | Origem: null\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:02.026Z | mensagem: Motor de recuperação XML iniciado\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:02.026Z | Evento: START\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:02.026Z | IntervaloMin: 60\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | Evento: BACKGROUND SLEEP\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | CorrelationId: 117649fc-505c-4554-882e-3bd9cc89d938\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | RequestId: bg-req-1a2589c8342-d6a468\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | Tempo: 73\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | Motivo: sync_automatica_desabilitada_xml_wait_ativo\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | ProximaExecucao: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | IntervaloMs: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | Resultado: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:02.027Z | NotasNovas: null\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1449,\"step\":\"central-sync\",\"stepMs\":80}\n[Central Entradas][HEALTH] 2026-12-09T02:23:02.040Z | Evento: HEALTH_SCHEDULER_START\n[Central Entradas][HEALTH] 2026-12-09T02:23:02.040Z | IntervaloMs: 300000\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1461,\"step\":\"central-health\",\"stepMs\":12}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:02.042Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1449}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:02.042Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:02.043Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1461}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:02.043Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n[NFe] Consultas automáticas pendentes retomadas.\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1478,\"step\":\"nfe-retoma\",\"stepMs\":17}\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND READY\",\"ms\":1478,\"backgroundMs\":550}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:02.058Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1478}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:02.058Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:02.058Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1478}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:02.058Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n",
+      "stderrTail": "ioMs\":7446,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:01.671Z\",\"pid\":2704,\"modulo\":\"erp\",\"tipo\":\"did-start-loading\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782981671}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:01.797Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"mainFrame\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:01.804Z\",\"pid\":2704,\"modulo\":\"erp\",\"tipo\":\"did-navigate\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782981804}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.087Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.089Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.093Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/css/login-experience.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.106Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.115Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/jquery/jquery.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.117Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.117Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/brand-service.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.118Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro-animator.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.122Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.140Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/estacaoHostname.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.143Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/access-control.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.147Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login-experience.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.148Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/licenca-aviso-login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.149Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/cds-obs-rum.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.150Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.158Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/logo-oficial.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.159Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/splash.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-error\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-error\",\"timestamp\":\"2026-12-09T02:23:02.177Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"error\":\"net::ERR_CACHE_MISS\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:02.287Z\",\"pid\":2704,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:02.324Z\",\"pid\":2704,\"modulo\":\"erp\",\"tipo\":\"will-redirect\",\"url\":\"http://127.0.0.1:3001/erp/\",\"em\":1796782982324}\n[CDS-ELECTRON-DIAG] did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:02.377Z\",\"pid\":2704,\"desdeInicioMs\":8165,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"ok\":true}\n[CDS-ELECTRON-DIAG] etapa-inicio:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-inicio:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:02.378Z\",\"pid\":2704,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] etapa-fim:loadURL\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:loadURL\",\"timestamp\":\"2026-12-09T02:23:02.378Z\",\"pid\":2704,\"modulo\":\"erp\",\"etapa\":\"loadURL\",\"duracaoMs\":720,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] etapa-fim:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:02.378Z\",\"pid\":2704,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"duracaoMs\":0,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] smoke-autoquit\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:02.379Z\",\"pid\":2704,\"modulo\":\"erp\",\"ok\":true,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] BrowserWindow closed\n[CDS-ELECTRON-DIAG] {\"evento\":\"BrowserWindow closed\",\"timestamp\":\"2026-12-09T02:23:03.140Z\",\"pid\":2704,\"desdeInicioMs\":8928,\"mensagem\":\"janela fechada\"}\n[CDS-ELECTRON-DIAG] exit\n[CDS-ELECTRON-DIAG] {\"evento\":\"exit\",\"timestamp\":\"2026-12-09T02:23:03.141Z\",\"pid\":2704,\"desdeInicioMs\":8929,\"exitCode\":0,\"mensagem\":\"processo encerrando\"}\n"
+    },
+    {
+      "indice": 2,
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "electron": "22.3.27",
+      "classificacao": {
+        "didFinishLoad": true,
+        "didFailLoad": false,
+        "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+        "probe": {
+          "evento": "etapa-inicio:probe-http-login",
+          "timestamp": "2026-12-09T02:23:10.193Z",
+          "pid": 104176,
+          "modulo": "erp",
+          "etapa": "probe-http-login",
+          "porta": 3001,
+          "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+        },
+        "cache": {
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "storagePreservado": true,
+          "modo": "ok",
+          "sucesso": true
+        },
+        "eventos": [
+          {
+            "evento": "etapa-fim:backend-iniciar",
+            "timestamp": "2026-12-09T02:23:09.463Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "backend-iniciar",
+            "duracaoMs": 2846,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:backend-listening",
+            "timestamp": "2026-12-09T02:23:09.463Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-fim:backend-listening",
+            "timestamp": "2026-12-09T02:23:10.192Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "duracaoMs": 729,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:probe-http-login",
+            "timestamp": "2026-12-09T02:23:10.193Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:probe-http-login",
+            "timestamp": "2026-12-09T02:23:10.303Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "duracaoMs": 110,
+            "ok": true,
+            "erro": null,
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ping": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/ping",
+              "statusCode": 200,
+              "erro": null
+            },
+            "login": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/login",
+              "statusCode": 200,
+              "erro": null
+            },
+            "backendRespondeAntesDoLoadURL": true
+          },
+          {
+            "evento": "etapa-inicio:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:10.303Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "BrowserWindow"
+          },
+          {
+            "evento": "BrowserWindow criado",
+            "timestamp": "2026-12-09T02:23:10.427Z",
+            "pid": 104176,
+            "desdeInicioMs": 6033,
+            "urlInicial": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-fim:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:10.433Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "BrowserWindow",
+            "duracaoMs": 130,
+            "ok": true,
+            "erro": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-inicio:loadURL",
+            "timestamp": "2026-12-09T02:23:10.595Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "timeoutMs": 20000
+          },
+          {
+            "evento": "loadURL utilizado",
+            "timestamp": "2026-12-09T02:23:10.597Z",
+            "pid": 104176,
+            "desdeInicioMs": 6203,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:10.720Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "tipo": "did-start-loading",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782990719
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:10.903Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "mainFrame"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:11.045Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "tipo": "did-navigate",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782991045
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.275Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.276Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.279Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/css/login-experience.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.286Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.313Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/jquery/jquery.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.314Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.316Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/brand-service.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.323Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro-animator.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.325Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.331Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/estacaoHostname.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.339Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/access-control.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.343Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login-experience.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.345Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/licenca-aviso-login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.348Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/cds-obs-rum.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.349Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.355Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/logo-oficial.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.359Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/splash.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-error",
+            "timestamp": "2026-12-09T02:23:11.402Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "error": "net::ERR_CACHE_MISS",
+            "type": "font"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:11.510Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "font"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:11.598Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "tipo": "will-redirect",
+            "url": "http://127.0.0.1:3001/erp/",
+            "em": 1796782991598
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:11.634Z",
+            "pid": 104176,
+            "desdeInicioMs": 7240,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ok": true
+          },
+          {
+            "evento": "etapa-inicio:did-finish-load",
+            "timestamp": "2026-12-09T02:23:11.635Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:loadURL",
+            "timestamp": "2026-12-09T02:23:11.635Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "duracaoMs": 1040,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "etapa-fim:did-finish-load",
+            "timestamp": "2026-12-09T02:23:11.635Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "duracaoMs": 0,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:11.636Z",
+            "pid": 104176,
+            "modulo": "erp",
+            "ok": true,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "BrowserWindow closed",
+            "timestamp": "2026-12-09T02:23:12.399Z",
+            "pid": 104176,
+            "desdeInicioMs": 8005,
+            "mensagem": "janela fechada"
+          },
+          {
+            "evento": "exit",
+            "timestamp": "2026-12-09T02:23:12.399Z",
+            "pid": 104176,
+            "desdeInicioMs": 8005,
+            "exitCode": 0,
+            "mensagem": "processo encerrando"
+          }
+        ],
+        "cacheEvento": {
+          "evento": "cache-ok",
+          "timestamp": "2026-12-09T02:23:04.735Z",
+          "pid": 104176,
+          "modulo": "erp",
+          "sucesso": true,
+          "modo": "ok",
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "clearStorageData": false
+        }
+      },
+      "stdoutTail": "ntral Entradas][MIRX] 2026-12-09T02:23:11.145Z | Chave: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | NSU: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Tentativa: 0\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Metodo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | cStat: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Tempo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Estado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Backoff: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Próxima tentativa: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | ProximaEm anterior: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | ProximaEm nova: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Motivo: scheduler_iniciado\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Resultado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:11.145Z | Origem: null\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:11.154Z | mensagem: Motor de recuperação XML iniciado\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:11.154Z | Evento: START\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:11.154Z | IntervaloMin: 60\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | Evento: BACKGROUND SLEEP\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | CorrelationId: d1bde99b-47d6-4eda-9ae0-d6a409d4f067\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | RequestId: bg-req-1a2589ca6bc-022723\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | Tempo: 118\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | Motivo: sync_automatica_desabilitada_xml_wait_ativo\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | ProximaExecucao: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | IntervaloMs: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | Resultado: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:11.154Z | NotasNovas: null\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1694,\"step\":\"central-sync\",\"stepMs\":123}\n[Central Entradas][HEALTH] 2026-12-09T02:23:11.166Z | Evento: HEALTH_SCHEDULER_START\n[Central Entradas][HEALTH] 2026-12-09T02:23:11.166Z | IntervaloMs: 300000\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1705,\"step\":\"central-health\",\"stepMs\":11}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:11.168Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1694}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:11.168Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:11.169Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1705}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:11.169Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n[NFe] Consultas automáticas pendentes retomadas.\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1717,\"step\":\"nfe-retoma\",\"stepMs\":11}\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND READY\",\"ms\":1717,\"backgroundMs\":951}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:11.179Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1717}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:11.179Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:11.179Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1717}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:11.179Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n",
+      "stderrTail": "cao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:10.720Z\",\"pid\":104176,\"modulo\":\"erp\",\"tipo\":\"did-start-loading\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782990719}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:10.903Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"mainFrame\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:11.045Z\",\"pid\":104176,\"modulo\":\"erp\",\"tipo\":\"did-navigate\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782991045}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.275Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.276Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.279Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/css/login-experience.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.286Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.313Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/jquery/jquery.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.314Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.316Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/brand-service.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.323Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro-animator.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.325Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.331Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/estacaoHostname.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.339Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/access-control.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.343Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login-experience.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.345Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/licenca-aviso-login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.348Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/cds-obs-rum.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.349Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.355Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/logo-oficial.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.359Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/splash.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-error\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-error\",\"timestamp\":\"2026-12-09T02:23:11.402Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"error\":\"net::ERR_CACHE_MISS\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:11.510Z\",\"pid\":104176,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:11.598Z\",\"pid\":104176,\"modulo\":\"erp\",\"tipo\":\"will-redirect\",\"url\":\"http://127.0.0.1:3001/erp/\",\"em\":1796782991598}\n[CDS-ELECTRON-DIAG] did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:11.634Z\",\"pid\":104176,\"desdeInicioMs\":7240,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"ok\":true}\n[CDS-ELECTRON-DIAG] etapa-inicio:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-inicio:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:11.635Z\",\"pid\":104176,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] etapa-fim:loadURL\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:loadURL\",\"timestamp\":\"2026-12-09T02:23:11.635Z\",\"pid\":104176,\"modulo\":\"erp\",\"etapa\":\"loadURL\",\"duracaoMs\":1040,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] etapa-fim:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:11.635Z\",\"pid\":104176,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"duracaoMs\":0,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] smoke-autoquit\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:11.636Z\",\"pid\":104176,\"modulo\":\"erp\",\"ok\":true,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] BrowserWindow closed\n[CDS-ELECTRON-DIAG] {\"evento\":\"BrowserWindow closed\",\"timestamp\":\"2026-12-09T02:23:12.399Z\",\"pid\":104176,\"desdeInicioMs\":8005,\"mensagem\":\"janela fechada\"}\n[CDS-ELECTRON-DIAG] exit\n[CDS-ELECTRON-DIAG] {\"evento\":\"exit\",\"timestamp\":\"2026-12-09T02:23:12.399Z\",\"pid\":104176,\"desdeInicioMs\":8005,\"exitCode\":0,\"mensagem\":\"processo encerrando\"}\n"
+    },
+    {
+      "indice": 3,
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "electron": "22.3.27",
+      "classificacao": {
+        "didFinishLoad": true,
+        "didFailLoad": false,
+        "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+        "probe": {
+          "evento": "etapa-inicio:probe-http-login",
+          "timestamp": "2026-12-09T02:23:19.376Z",
+          "pid": 59336,
+          "modulo": "erp",
+          "etapa": "probe-http-login",
+          "porta": 3001,
+          "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+        },
+        "cache": {
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "storagePreservado": true,
+          "modo": "ok",
+          "sucesso": true
+        },
+        "eventos": [
+          {
+            "evento": "etapa-fim:backend-iniciar",
+            "timestamp": "2026-12-09T02:23:18.561Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "backend-iniciar",
+            "duracaoMs": 3062,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:backend-listening",
+            "timestamp": "2026-12-09T02:23:18.561Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-fim:backend-listening",
+            "timestamp": "2026-12-09T02:23:19.375Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "backend-listening",
+            "duracaoMs": 814,
+            "ok": true,
+            "erro": null,
+            "porta": 3001
+          },
+          {
+            "evento": "etapa-inicio:probe-http-login",
+            "timestamp": "2026-12-09T02:23:19.376Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:probe-http-login",
+            "timestamp": "2026-12-09T02:23:19.489Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "probe-http-login",
+            "duracaoMs": 113,
+            "ok": true,
+            "erro": null,
+            "porta": 3001,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ping": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/ping",
+              "statusCode": 200,
+              "erro": null
+            },
+            "login": {
+              "ok": true,
+              "url": "http://127.0.0.1:3001/login",
+              "statusCode": 200,
+              "erro": null
+            },
+            "backendRespondeAntesDoLoadURL": true
+          },
+          {
+            "evento": "etapa-inicio:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:19.489Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "BrowserWindow"
+          },
+          {
+            "evento": "BrowserWindow criado",
+            "timestamp": "2026-12-09T02:23:19.524Z",
+            "pid": 59336,
+            "desdeInicioMs": 6262,
+            "urlInicial": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-fim:BrowserWindow",
+            "timestamp": "2026-12-09T02:23:19.530Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "BrowserWindow",
+            "duracaoMs": 41,
+            "ok": true,
+            "erro": null,
+            "id": 1
+          },
+          {
+            "evento": "etapa-inicio:loadURL",
+            "timestamp": "2026-12-09T02:23:19.533Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "timeoutMs": 20000
+          },
+          {
+            "evento": "loadURL utilizado",
+            "timestamp": "2026-12-09T02:23:19.533Z",
+            "pid": 59336,
+            "desdeInicioMs": 6271,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:19.556Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "tipo": "did-start-loading",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782999556
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:19.650Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "mainFrame"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:19.787Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "tipo": "did-navigate",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "em": 1796782999787
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.024Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.030Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.036Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/css/login-experience.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.041Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.css",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "stylesheet"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.054Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/jquery/jquery.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.066Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.068Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/brand-service.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.071Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro-animator.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.073Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/intro/intro.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.074Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/estacaoHostname.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.086Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/access-control.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.104Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login-experience.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.105Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/licenca-aviso-login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.106Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/cds-obs-rum.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.107Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/shared/js/login.js",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "script"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.110Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/logo-oficial.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.112Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/branding/splash.png",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "image"
+          },
+          {
+            "evento": "webRequest-error",
+            "timestamp": "2026-12-09T02:23:20.168Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "error": "net::ERR_CACHE_MISS",
+            "type": "font"
+          },
+          {
+            "evento": "webRequest-completed",
+            "timestamp": "2026-12-09T02:23:20.486Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "url": "http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "statusCode": 200,
+            "method": "GET",
+            "type": "font"
+          },
+          {
+            "evento": "nav-evento",
+            "timestamp": "2026-12-09T02:23:20.731Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "tipo": "will-redirect",
+            "url": "http://127.0.0.1:3001/erp/",
+            "em": 1796783000731
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:20.780Z",
+            "pid": 59336,
+            "desdeInicioMs": 7518,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "ok": true
+          },
+          {
+            "evento": "etapa-inicio:did-finish-load",
+            "timestamp": "2026-12-09T02:23:20.781Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "etapa-fim:loadURL",
+            "timestamp": "2026-12-09T02:23:20.782Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "loadURL",
+            "duracaoMs": 1248,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "etapa-fim:did-finish-load",
+            "timestamp": "2026-12-09T02:23:20.782Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "etapa": "did-finish-load",
+            "duracaoMs": 1,
+            "ok": true,
+            "erro": null,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75",
+            "navegacoes": 3
+          },
+          {
+            "evento": "did-finish-load",
+            "timestamp": "2026-12-09T02:23:20.782Z",
+            "pid": 59336,
+            "modulo": "erp",
+            "ok": true,
+            "url": "http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75"
+          },
+          {
+            "evento": "BrowserWindow closed",
+            "timestamp": "2026-12-09T02:23:21.593Z",
+            "pid": 59336,
+            "desdeInicioMs": 8331,
+            "mensagem": "janela fechada"
+          },
+          {
+            "evento": "exit",
+            "timestamp": "2026-12-09T02:23:21.594Z",
+            "pid": 59336,
+            "desdeInicioMs": 8332,
+            "exitCode": 0,
+            "mensagem": "processo encerrando"
+          }
+        ],
+        "cacheEvento": {
+          "evento": "cache-ok",
+          "timestamp": "2026-12-09T02:23:13.678Z",
+          "pid": 59336,
+          "modulo": "erp",
+          "sucesso": true,
+          "modo": "ok",
+          "clearCache": true,
+          "clearCodeCaches": true,
+          "clearStorageData": false
+        }
+      },
+      "stdoutTail": "[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Chave: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | NSU: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Tentativa: 0\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Metodo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | cStat: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Tempo: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Estado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Backoff: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Próxima tentativa: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | ProximaEm anterior: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | ProximaEm nova: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Motivo: scheduler_iniciado\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Resultado: null\n[Central Entradas][MIRX] 2026-12-09T02:23:19.870Z | Origem: null\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:19.877Z | mensagem: Motor de recuperação XML iniciado\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:19.877Z | Evento: START\n[Central Entradas][RECUPERACAO_XML] 2026-12-09T02:23:19.877Z | IntervaloMin: 60\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | Evento: BACKGROUND SLEEP\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | CorrelationId: e3c386be-a4bd-4933-8f50-92eeaa52dfa2\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | RequestId: bg-req-1a2589cc8e6-67ca79\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | Tempo: 95\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | Motivo: sync_automatica_desabilitada_xml_wait_ativo\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | ProximaExecucao: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | IntervaloMs: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | Resultado: null\n[Central Entradas][BACKGROUND] 2026-12-09T02:23:19.878Z | NotasNovas: null\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1320,\"step\":\"central-sync\",\"stepMs\":99}\n[Central Entradas][HEALTH] 2026-12-09T02:23:19.893Z | Evento: HEALTH_SCHEDULER_START\n[Central Entradas][HEALTH] 2026-12-09T02:23:19.893Z | IntervaloMs: 300000\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1334,\"step\":\"central-health\",\"stepMs\":14}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:19.895Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1320}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:19.895Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:19.896Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1334}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:19.896Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n[NFe] Consultas automáticas pendentes retomadas.\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND STEP OK\",\"ms\":1343,\"step\":\"nfe-retoma\",\"stepMs\":8}\n{\"tag\":\"BOOT\",\"evento\":\"BACKGROUND READY\",\"ms\":1343,\"backgroundMs\":489}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:19.903Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1343}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:19.903Z\",\"event_name\":\"BOOT_BACKGROUND_STEP\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n{\"tag\":\"OBS\",\"evento\":\"OBS PUBLISH\",\"ts\":\"2026-12-09T02:23:19.903Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"duracao_ms\":1343}\n{\"tag\":\"OBS\",\"evento\":\"OBS ROUTE\",\"ts\":\"2026-12-09T02:23:19.904Z\",\"event_name\":\"BOOT_BACKGROUND_READY\",\"categoria\":\"platform\",\"nivel\":\"INFO\",\"origem\":\"server.boot\",\"sanitized\":false}\n",
+      "stderrTail": "0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:19.556Z\",\"pid\":59336,\"modulo\":\"erp\",\"tipo\":\"did-start-loading\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782999556}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:19.650Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"mainFrame\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:19.787Z\",\"pid\":59336,\"modulo\":\"erp\",\"tipo\":\"did-navigate\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"em\":1796782999787}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.024Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/css/bootstrap.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.030Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/css/all.min.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.036Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/css/login-experience.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.041Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.css\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"stylesheet\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.054Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/jquery/jquery.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.066Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/bootstrap/js/bootstrap.bundle.min.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.068Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/brand-service.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.071Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro-animator.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.073Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/intro/intro.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.074Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/estacaoHostname.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.086Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/access-control.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.104Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login-experience.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.105Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/licenca-aviso-login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.106Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/cds-obs-rum.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.107Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/shared/js/login.js\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"script\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.110Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/logo-oficial.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.112Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/branding/splash.png\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"image\"}\n[CDS-ELECTRON-DIAG] webRequest-error\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-error\",\"timestamp\":\"2026-12-09T02:23:20.168Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"error\":\"net::ERR_CACHE_MISS\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] webRequest-completed\n[CDS-ELECTRON-DIAG] {\"evento\":\"webRequest-completed\",\"timestamp\":\"2026-12-09T02:23:20.486Z\",\"pid\":59336,\"modulo\":\"erp\",\"url\":\"http://127.0.0.1:3001/vendor/fontawesome/webfonts/fa-solid-900.woff2\",\"statusCode\":200,\"method\":\"GET\",\"type\":\"font\"}\n[CDS-ELECTRON-DIAG] nav-evento\n[CDS-ELECTRON-DIAG] {\"evento\":\"nav-evento\",\"timestamp\":\"2026-12-09T02:23:20.731Z\",\"pid\":59336,\"modulo\":\"erp\",\"tipo\":\"will-redirect\",\"url\":\"http://127.0.0.1:3001/erp/\",\"em\":1796783000731}\n[CDS-ELECTRON-DIAG] did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:20.780Z\",\"pid\":59336,\"desdeInicioMs\":7518,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"ok\":true}\n[CDS-ELECTRON-DIAG] etapa-inicio:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-inicio:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:20.781Z\",\"pid\":59336,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] etapa-fim:loadURL\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:loadURL\",\"timestamp\":\"2026-12-09T02:23:20.782Z\",\"pid\":59336,\"modulo\":\"erp\",\"etapa\":\"loadURL\",\"duracaoMs\":1248,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] etapa-fim:did-finish-load\n[CDS-ELECTRON-DIAG] {\"evento\":\"etapa-fim:did-finish-load\",\"timestamp\":\"2026-12-09T02:23:20.782Z\",\"pid\":59336,\"modulo\":\"erp\",\"etapa\":\"did-finish-load\",\"duracaoMs\":1,\"ok\":true,\"erro\":null,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\",\"navegacoes\":3}\n[CDS-ELECTRON-DIAG] smoke-autoquit\n[CDS-ELECTRON-DIAG] {\"evento\":\"did-finish-load\",\"timestamp\":\"2026-12-09T02:23:20.782Z\",\"pid\":59336,\"modulo\":\"erp\",\"ok\":true,\"url\":\"http://127.0.0.1:3001/login?modulo=erp&estacao_hostname=DESKTOP-0S2VI75\"}\n[CDS-ELECTRON-DIAG] BrowserWindow closed\n[CDS-ELECTRON-DIAG] {\"evento\":\"BrowserWindow closed\",\"timestamp\":\"2026-12-09T02:23:21.593Z\",\"pid\":59336,\"desdeInicioMs\":8331,\"mensagem\":\"janela fechada\"}\n[CDS-ELECTRON-DIAG] exit\n[CDS-ELECTRON-DIAG] {\"evento\":\"exit\",\"timestamp\":\"2026-12-09T02:23:21.594Z\",\"pid\":59336,\"desdeInicioMs\":8332,\"exitCode\":0,\"mensagem\":\"processo encerrando\"}\n"
+    }
+  ],
+  "geradoEm": "2026-12-09T02:23:21.730Z"
+}
